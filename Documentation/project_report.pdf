@@ -1,0 +1,136 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 1299 >>
+stream
+BT
+/F1 10 Tf
+50 745 Td
+14 TL
+(JOB PORTAL & APPLICATION TRACKING SYSTEM) Tj
+T*
+(SQL SERVER DATABASE PROJECT REPORT) Tj
+T*
+T*
+(PROJECT OVERVIEW) Tj
+T*
+(A portfolio database for managing employer profiles, recruiting teams, job) Tj
+T*
+(postings, candidate applications, and interview outcomes in Microsoft SQL Server.) Tj
+T*
+T*
+(PROJECT OBJECTIVES) Tj
+T*
+(- Model six core recruitment entities with clear relational cardinalities.) Tj
+T*
+(- Use keys and constraints to maintain reliable, consistent records.) Tj
+T*
+(- Provide repeatable sample data and practical SQL analysis queries.) Tj
+T*
+(- Demonstrate database design skills for analytics and BI portfolios.) Tj
+T*
+T*
+(DATABASE ENTITIES) Tj
+T*
+(Companies store employer profiles; Recruiters belong to companies and manage) Tj
+T*
+(Jobs. Applicants submit Applications to Jobs. Interviews track recruiter-led) Tj
+T*
+(rounds, scores, and results for an application.) Tj
+T*
+T*
+(NORMALIZATION AND INTEGRITY) Tj
+T*
+(Company attributes are stored once and derived for jobs through recruiters.) Tj
+T*
+(Applications resolve the many-to-many applicant/job relationship. Unique keys) Tj
+T*
+(prevent duplicate emails, applications, and interview rounds. Check constraints) Tj
+T*
+(validate salary ranges, date order, status values, and interview scores.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 1046 >>
+stream
+BT
+/F1 10 Tf
+50 745 Td
+14 TL
+(IMPLEMENTATION AND ANALYTICS) Tj
+T*
+T*
+(TECHNOLOGY STACK) Tj
+T*
+(Microsoft SQL Server and T-SQL; compatible clients include SSMS and Azure Data) Tj
+T*
+(Studio. ERD source files are provided in DBML, SVG, and Mermaid formats.) Tj
+T*
+T*
+(INSTALLATION SEQUENCE) Tj
+T*
+(1. Database/schema.sql) Tj
+T*
+(2. Database/tables.sql) Tj
+T*
+(3. Database/constraints.sql) Tj
+T*
+(4. Database/sample_data.sql) Tj
+T*
+T*
+(ANALYTICAL EXAMPLES) Tj
+T*
+(The Queries directory includes applicant history, recruiter job summaries,) Tj
+T*
+(interview schedules and outcomes, application funnel reporting, skill profiles,) Tj
+T*
+(and applications-per-job metrics. These examples can be adapted for BI dashboards.) Tj
+T*
+T*
+(FUTURE ENHANCEMENTS) Tj
+T*
+(Add application status history, reusable views and stored procedures, role-based) Tj
+T*
+(access controls, automated database tests, and a Power BI dashboard.) Tj
+T*
+T*
+(AUTHOR) Tj
+T*
+(Alishan-890) Tj
+T*
+T*
+(See README.md and Documentation/database_design.md for the full project guide.) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 6 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R] /Count 2 >>
+endobj
+7 0 obj
+<< /Type /Catalog /Pages 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000085 00000 n 
+0000001436 00000 n 
+0000001562 00000 n 
+0000002660 00000 n 
+0000002786 00000 n 
+0000002849 00000 n 
+trailer
+<< /Size 8 /Root 7 0 R >>
+startxref
+2898
+%%EOF
