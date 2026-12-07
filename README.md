@@ -15,7 +15,7 @@ The database centralizes job-market and recruitment data in six connected entiti
 - Idempotent sample data for repeatable demos.
 - Applicant, recruiter, and interview query examples.
 - Reporting examples for application funnel, job demand, and interview outcomes.
-- ER diagram in SVG and DBML formats, plus a Mermaid model in the design documentation.
+- ER diagram in PNG and SVG formats, with DBML and Mermaid sources for editable documentation.
 
 ## Database Design
 
@@ -23,9 +23,9 @@ The model separates organizations, recruiters, jobs, candidates, applications, a
 
 ## Entity Relationship Diagram (ERD)
 
-![Job Portal database ERD](ERD/er_diagram.svg)
+![Job Portal database ERD](ERD/er_diagram.png)
 
-Source formats: [`ER_Diagram.dbml`](ER_Diagram.dbml) and [`ERD/er_diagram.svg`](ERD/er_diagram.svg). See [Database Design](Documentation/database_design.md) for the Mermaid ERD and relationship notes.
+Diagram files: [`ERD/er_diagram.png`](ERD/er_diagram.png) and [`ERD/er_diagram.svg`](ERD/er_diagram.svg). Source model: [`ER_Diagram.dbml`](ER_Diagram.dbml). See [Database Design](Documentation/database_design.md) for the Mermaid ERD and relationship notes.
 
 ## Technologies Used
 
@@ -90,6 +90,7 @@ Job-Portal-Application-Tracking-System/
 ├── README.md
 ├── ER_Diagram.dbml
 ├── ERD/
+│   ├── er_diagram.png
 │   └── er_diagram.svg
 ├── Database/
 │   ├── schema.sql
