@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Job Portal database entity relationship diagram</title>
+<desc id="desc">Six SQL Server entities connected by recruiter, job, applicant, application, and interview foreign keys.</desc>
+<style>
+  .bg{fill:#f4f7fb}.card{fill:#fff;stroke:#cbd5e1;stroke-width:2}.head{fill:#1f4e79}.head2{fill:#315f91}.name{font:700 19px Arial,sans-serif;fill:#fff}.field{font:15px Arial,sans-serif;fill:#243447}.key{font:12px Arial,sans-serif;fill:#526579}.line{fill:none;stroke:#70849b;stroke-width:2}.label{font:12px Arial,sans-serif;fill:#60748a}
+</style>
+<rect class="bg" width="1200" height="760"/>
+<!-- relationship lines -->
+<path class="line" d="M340 188 H395 V208 H430"/><text class="label" x="352" y="180">1 : many</text>
+<path class="line" d="M600 306 V350 H700 V170 H750"/><text class="label" x="626" y="342">1 : many</text>
+<path class="line" d="M340 492 H400 V463 H435"/><text class="label" x="348" y="482">1 : many</text>
+<path class="line" d="M910 274 V342 H668 V425 H625"/><text class="label" x="786" y="334">1 : many</text>
+<path class="line" d="M625 492 H675 V555 H760"/><text class="label" x="648" y="484">1 : many</text>
+<path class="line" d="M600 306 V590 H760"/><text class="label" x="616" y="578">conducts</text>
+<!-- Companies -->
+<g transform="translate(60 100)"><rect class="card" width="280" height="205" rx="8"/><path class="head" d="M8 0h264a8 8 0 0 1 8 8v34H0V8a8 8 0 0 1 8-8"/><text class="name" x="16" y="27">Companies</text><text class="field" x="16" y="68">CompanyID</text><text class="key" x="205" y="68">PK · identity</text><text class="field" x="16" y="98">CompanyName</text><text class="key" x="205" y="98">unique</text><text class="field" x="16" y="128">Industry</text><text class="field" x="16" y="158">City</text><text class="field" x="16" y="188">Website · CreatedDate</text></g>
+<!-- Recruiters -->
+<g transform="translate(430 100)"><rect class="card" width="300" height="206" rx="8"/><path class="head2" d="M8 0h284a8 8 0 0 1 8 8v34H0V8a8 8 0 0 1 8-8"/><text class="name" x="16" y="27">Recruiters</text><text class="field" x="16" y="68">RecruiterID</text><text class="key" x="216" y="68">PK</text><text class="field" x="16" y="98">CompanyID</text><text class="key" x="216" y="98">FK</text><text class="field" x="16" y="128">FullName · Email · Phone</text><text class="field" x="16" y="158">Designation</text><text class="field" x="16" y="188">HireDate</text></g>
+<!-- Jobs -->
+<g transform="translate(750 92)"><rect class="card" width="390" height="286" rx="8"/><path class="head" d="M8 0h374a8 8 0 0 1 8 8v34H0V8a8 8 0 0 1 8-8"/><text class="name" x="16" y="27">Jobs</text><text class="field" x="16" y="68">JobID · RecruiterID (FK)</text><text class="field" x="16" y="98">JobTitle · Department</text><text class="field" x="16" y="128">EmploymentType · Location</text><text class="field" x="16" y="158">SalaryMin · SalaryMax</text><text class="field" x="16" y="188">PostedDate · ClosingDate</text><text class="field" x="16" y="218">JobStatus</text><text class="key" x="16" y="258">1 recruiter → many job postings</text></g>
+<!-- Applicants -->
+<g transform="translate(60 410)"><rect class="card" width="280" height="236" rx="8"/><path class="head2" d="M8 0h264a8 8 0 0 1 8 8v34H0V8a8 8 0 0 1 8-8"/><text class="name" x="16" y="27">Applicants</text><text class="field" x="16" y="68">ApplicantID</text><text class="key" x="205" y="68">PK</text><text class="field" x="16" y="98">FullName · Email</text><text class="field" x="16" y="128">Phone · City</text><text class="field" x="16" y="158">Degree · ExperienceYears</text><text class="field" x="16" y="188">PrimarySkill</text><text class="field" x="16" y="218">RegisteredDate</text></g>
+<!-- Applications -->
+<g transform="translate(435 405)"><rect class="card" width="300" height="218" rx="8"/><path class="head" d="M8 0h284a8 8 0 0 1 8 8v34H0V8a8 8 0 0 1 8-8"/><text class="name" x="16" y="27">Applications</text><text class="field" x="16" y="68">ApplicationID (PK)</text><text class="field" x="16" y="98">JobID · ApplicantID (FK)</text><text class="field" x="16" y="128">AppliedDate · ExpectedSalary</text><text class="field" x="16" y="158">ApplicationStatus</text><text class="field" x="16" y="188">SourceChannel</text><text class="key" x="16" y="210">Unique: JobID + ApplicantID</text></g>
+<!-- Interviews -->
+<g transform="translate(760 470)"><rect class="card" width="380" height="225" rx="8"/><path class="head2" d="M8 0h364a8 8 0 0 1 8 8v34H0V8a8 8 0 0 1 8-8"/><text class="name" x="16" y="27">Interviews</text><text class="field" x="16" y="68">InterviewID (PK)</text><text class="field" x="16" y="98">ApplicationID · RecruiterID (FK)</text><text class="field" x="16" y="128">RoundNumber · InterviewType</text><text class="field" x="16" y="158">InterviewMode · InterviewDate</text><text class="field" x="16" y="188">Score · Result · Remarks</text><text class="key" x="16" y="214">Unique: ApplicationID + RoundNumber</text></g>
+</svg>
