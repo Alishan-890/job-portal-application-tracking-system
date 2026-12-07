@@ -1,0 +1,94 @@
+// ============================================================================
+// Project : Job Portal and Application Tracking System
+// Group   : 21
+// File    : ER_Diagram.dbml
+// ============================================================================
+
+Project JobPortalDB {
+  database_type: 'SQL Server'
+  Note: 'Job Portal and Application Tracking System (3NF, 6 Tables)'
+}
+
+Table Companies [headercolor: #1F4E79] {
+  CompanyID int [pk, increment]
+  CompanyName nvarchar(120) [not null, unique]
+  Industry nvarchar(80) [not null]
+  City nvarchar(80) [not null]
+  Website nvarchar(200) [null]
+  CreatedDate date [not null, default: `GETDATE()`]
+}
+
+Table Recruiters [headercolor: #2E75B6] {
+  RecruiterID int [pk, increment]
+  CompanyID int [not null]
+  FullName nvarchar(100) [not null]
+  Email nvarchar(150) [not null, unique]
+  Phone nvarchar(25) [not null]
+  Designation nvarchar(80) [not null]
+  HireDate date [not null]
+}
+
+Table Jobs [headercolor: #548235] {
+  JobID int [pk, increment]
+  RecruiterID int [not null, note: 'Company is resolved via Recruiters.CompanyID (3NF)']
+  JobTitle nvarchar(120) [not null]
+  Department nvarchar(80) [not null]
+  EmploymentType nvarchar(30) [not null]
+  Location nvarchar(80) [not null]
+  SalaryMin decimal(10,2) [not null]
+  SalaryMax decimal(10,2) [not null]
+  PostedDate date [not null, default: `GETDATE()`]
+  ClosingDate date [not null]
+  JobStatus nvarchar(20) [not null, default: 'Open']
+}
+
+Table Applicants [headercolor: #C55A11] {
+  ApplicantID int [pk, increment]
+  FullName nvarchar(100) [not null]
+  Email nvarchar(150) [not null, unique]
+  Phone nvarchar(25) [not null]
+  City nvarchar(80) [not null]
+  Degree nvarchar(100) [not null]
+  ExperienceYears decimal(4,1) [not null, default: 0.0]
+  PrimarySkill nvarchar(100) [not null]
+  RegisteredDate date [not null, default: `GETDATE()`]
+}
+
+Table Applications [headercolor: #7030A0] {
+  ApplicationID int [pk, increment]
+  JobID int [not null]
+  ApplicantID int [not null]
+  AppliedDate date [not null, default: `GETDATE()`]
+  ExpectedSalary decimal(10,2) [not null]
+  ApplicationStatus nvarchar(30) [not null, default: 'Submitted']
+  SourceChannel nvarchar(40) [not null, default: 'Portal']
+
+  indexes {
+    (JobID, ApplicantID) [unique, name: 'UQ_Applications_Job_Applicant']
+  }
+}
+
+Table Interviews [headercolor: #C00000] {
+  InterviewID int [pk, increment]
+  ApplicationID int [not null]
+  RecruiterID int [not null]
+  RoundNumber int [not null]
+  InterviewType nvarchar(30) [not null]
+  InterviewMode nvarchar(20) [not null]
+  InterviewDate date [not null]
+  Score decimal(5,2) [null]
+  Result nvarchar(20) [not null, default: 'Scheduled']
+  Remarks nvarchar(250) [null]
+
+  indexes {
+    (ApplicationID, RoundNumber) [unique, name: 'UQ_Interviews_Application_Round']
+  }
+}
+
+// Relationships (Foreign Keys), har line ka alag rang
+Ref FK_Recruiters_Companies: Recruiters.CompanyID > Companies.CompanyID [color: #1F4E79]
+Ref FK_Jobs_Recruiters: Jobs.RecruiterID > Recruiters.RecruiterID [color: #548235]
+Ref FK_Applications_Jobs: Applications.JobID > Jobs.JobID [color: #7030A0]
+Ref FK_Applications_Applicants: Applications.ApplicantID > Applicants.ApplicantID [color: #C55A11]
+Ref FK_Interviews_Applications: Interviews.ApplicationID > Applications.ApplicationID [color: #C00000]
+Ref FK_Interviews_Recruiters: Interviews.RecruiterID > Recruiters.RecruiterID [color: #0097A7]
